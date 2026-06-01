@@ -45,7 +45,7 @@ def update_onborad_steps():
 
 def boot_session(bootinfo):
 	"""boot session - send website info if guest"""
-	if frappe.session['user']!='Guest':
+	if frappe.session.user != "Guest":
 
 		bootinfo.whitelabel_setting = frappe.get_doc("Whitelabel Setting","Whitelabel Setting")
 

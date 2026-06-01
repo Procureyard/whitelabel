@@ -12,7 +12,18 @@ app_icon = "octicon octicon-file-directory"
 app_color = "grey"
 app_email = "maheshwaribhavesh95863@gmail.com"
 app_license = "MIT"
-app_logo_url = '/assets/whitelabel/images/whitelabel_logo.jpg'
+required_apps = ["frappe"]
+app_logo_url = app_logo
+app_home = "/desk"
+
+add_to_apps_screen = [
+	{
+		"name": "whitelabel",
+		"logo": app_logo,
+		"title": "Whitelabel",
+		"route": "/desk",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -144,4 +155,3 @@ fixtures = [
 # override_whitelisted_methods = {
 # 	"frappe.utils.change_log.show_update_popup": "whitelabel.api.ignore_update_popup"
 # }
-

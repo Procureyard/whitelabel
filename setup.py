@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
-from setuptools import setup, find_packages
+from pathlib import Path
+import re
 
-with open('requirements.txt') as f:
-	install_requires = f.read().strip().split('\n')
+from setuptools import find_packages, setup
 
-# get version from __version__ variable in whitelabel/__init__.py
-from whitelabel import __version__ as version
+requirements = Path("requirements.txt").read_text().splitlines()
+install_requires = [req.strip() for req in requirements if req.strip()]
+
+version_file = Path("whitelabel/__init__.py").read_text()
+version_match = re.search(r"""^__version__\s*=\s*['"]([^'"]+)['"]""", version_file, re.M)
+version = version_match.group(1) if version_match else "0.0.1"
 
 setup(
 	name='whitelabel',
